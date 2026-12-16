@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- [EDITABLE] Cambia el título y descripción según la marca real -->
+  <title>Tierra & Espuma | Jabones Artesanales para Cuerpo, Rostro y Cabello</title>
+  <meta name="description" content="Jabones hechos a mano en México con aceites vegetales, arcillas y extractos botánicos. Libres de sulfatos y parabenos. Pide fácil por WhatsApp." />
+
+  <!-- [EDITABLE] Etiquetas Open Graph para vista previa estética al compartir el link en WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tierra & Espuma | Jabones Artesanales" />
+  <meta property="og:description" content="Catálogo interactivo con pedidos directos por WhatsApp." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=1200&q=80" />
+
+  <!-- Google Fonts: Cormorant Garamond (Orgánico/Elegante) + Plus Jakarta Sans (Limpio) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. VARIABLES DE DISEÑO Y PALETA BOTÁNICA / ARTESANAL
+       [EDITABLE] Puedes ajustar los colores si la marca usa otros tonos
+       ========================================================================== */
+    :root {
+      --bg-primary: #FAF7F2;       /* Fondo crema cálido natural */
+      --bg-secondary: #F0EBE1;     /* Fondo arena suave para secciones alternas */
+      --bg-card: #FFFFFF;          /* Blanco puro para tarjetas */
+      --text-primary: #1F2421;     /* Verde bosque muy oscuro (casi negro) */
+      --text-secondary: #5C635E;   /* Gris oliva suave para descripciones */
+      --accent: #4A6B5D;           /* Verde salvia botánico */
+      --accent-hover: #385347;     /* Verde salvia más profundo */
+      --accent-warm: #C07A5B;      /* Terracota artesanal para detalles */
+      --whatsapp: #25D366;
+      --whatsapp-hover: #1FB858;
+      --border-color: rgba(31, 36, 33, 0.1);
+      --border-accent: rgba(74, 107, 93, 0.35);
+      
+      --font-heading: 'Cormorant Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      
+      --container-width: 1180px;
+      --header-height: 76px;
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--header-height);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .section {
+      padding: 5rem 0;
+    }
+
+    .section-alt {
+      background-color: var(--bg-secondary);
+    }
+
+    /* Tipografía */
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 3.25rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--accent-warm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    /* Botones reutilizables */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.65rem;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.92rem;
+      border-radius: 50px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(74, 107, 93, 0.25);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border-color: var(--border-accent);
+      color: var(--accent);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-whatsapp {
+      background-color: var(--whatsapp);
+      color: #062411;
+      font-weight: 700;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.28);
+    }
+
+    .btn-sm {
+      padding: 0.55rem 1.15rem;
+      font-size: 0.84rem;
+    }
+
+    /* ==========================================================================
+       2. NAVBAR FIJO Y RESPONSIVO
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--header-height);
+      background-color: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 1000;
+    }
+
+    .navbar .container {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+    }
+
+    .logo span {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .menu-toggle {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 38px;
+      height: 38px;
+      background: transparent;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      padding: 7px;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background-color: var(--text-primary);
+      transition: var(--transition);
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: var(--header-height);
+      left: 0;
+      width: 100%;
+      background-color: var(--bg-primary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transform: translateY(-120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      z-index: 999;
+    }
+
+    .mobile-menu.active {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-menu a {
+      font-size: 1.05rem;
+      font-weight: 500;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    @media (min-width: 900px) {
+      .nav-links {
+        display: flex;
+      }
+      .menu-toggle, .mobile-menu {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       3. HERO PRINCIPAL
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 95vh;
+      display: flex;
+      align-items: center;
+      padding-top: calc(var(--header-height) + 2rem);
+      padding-bottom: 3rem;
+      background: 
+        linear-gradient(to right, rgba(250, 247, 242, 0.96) 0%, rgba(250, 247, 242, 0.85) 55%, rgba(250, 247, 242, 0.45) 100%),
+        url('https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: rgba(74, 107, 93, 0.12);
+      border: 1px solid var(--border-accent);
+      color: var(--accent);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.75rem, 6vw, 4.5rem);
+      margin-bottom: 1.15rem;
+      color: var(--text-primary);
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.12rem);
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      max-width: 550px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1.25rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 1.65rem;
+      color: var(--accent);
+    }
+
+    .stat-item span {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       4. CATÁLOGO DE JABONES (CON FILTROS INTERACTIVOS)
+       ========================================================================== */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .filter-btn {
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      padding: 0.55rem 1.3rem;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .product-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+      box-shadow: 0 4px 18px rgba(31, 36, 33, 0.03);
+    }
+
+    .product-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(31, 36, 33, 0.08);
+    }
+
+    .product-card.hidden {
+      display: none;
+    }
+
+    .product-img-wrap {
+      position: relative;
+      height: 230px;
+      overflow: hidden;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background-color: rgba(250, 247, 242, 0.92);
+      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.3rem 0.75rem;
+      border-radius: 50px;
+    }
+
+    .product-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .product-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .product-title {
+      font-size: 1.45rem;
+      color: var(--text-primary);
+    }
+
+    .product-price {
+      font-family: var(--font-body);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-warm);
+      white-space: nowrap;
+    }
+
+    .product-desc {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .product-weight {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       5. PROCESO ARTESANAL E INGREDIENTES (GALERÍA)
+       ========================================================================== */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .process-card {
+      position: relative;
+      height: 330px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .process-card img {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s ease;
+    }
+
+    .process-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .process-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(22, 27, 24, 0.9) 0%, rgba(22, 27, 24, 0.25) 60%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      color: #FAF7F2;
+    }
+
+    .process-tag {
+      color: #D8B49E;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .process-title {
+      font-size: 1.45rem;
+      margin-top: 0.2rem;
+    }
+
+    /* ==========================================================================
+       6. GUÍA POR TIPO DE PIEL Y CABELLO (ASESORÍA RÁPIDA)
+       ========================================================================== */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .guide-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      transition: var(--transition);
+    }
+
+    .guide-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-4px);
+    }
+
+    .guide-icon {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background-color: rgba(74, 107, 93, 0.12);
+      padding: 0.3rem 0.75rem;
+      border-radius: 50px;
+      margin-bottom: 0.85rem;
+    }
+
+    .guide-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .guide-card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* ==========================================================================
+       7. RESEÑAS DE CLIENTES
+       ========================================================================== */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .review-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+    }
+
+    .review-stars {
+      color: var(--accent-warm);
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.85rem;
+    }
+
+    .review-text {
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-style: italic;
+      margin-bottom: 1.25rem;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border-color);
+      padding-top: 0.9rem;
+      font-size: 0.85rem;
+    }
+
+    .review-author span {
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       8. PEDIDO RÁPIDO CONECTADO A WHATSAPP
+       ========================================================================== */
+    .order-wrapper {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(31, 36, 33, 0.05);
+    }
+
+    @media (min-width: 860px) {
+      .order-wrapper {
+        grid-template-columns: 1fr 1.25fr;
+        padding: 3rem;
+        align-items: center;
+      }
+    }
+
+    .order-pitch h2 {
+      font-size: clamp(1.95rem, 3.8vw, 2.7rem);
+      margin-bottom: 1rem;
+    }
+
+    .order-pitch p {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .order-perks {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .order-perks li {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .order-perks li::before {
+      content: "🌿";
+      font-size: 0.9rem;
+    }
+
+    .order-form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+    }
+
+    @media (min-width: 540px) {
+      .order-form {
+        grid-template-columns: 1fr 1fr;
+      }
+      .form-group.full-width {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--text-primary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #FFFFFF;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    /* ==========================================================================
+       9. ENTREGAS, SHOWROOM Y FOOTER
+       ========================================================================== */
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 820px) {
+      .location-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .info-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+    }
+
+    .info-box h3 {
+      font-size: 1.65rem;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.94rem;
+    }
+
+    .hours-list li:last-child {
+      border-bottom: none;
+    }
+
+    .address-detail {
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .map-placeholder {
+      width: 100%;
+      height: 210px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      margin-bottom: 1.25rem;
+    }
+
+    .map-placeholder iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    footer {
+      background-color: #1F2421;
+      color: #D6D3CD;
+      padding: 2.5rem 0;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    /* Botón flotante de WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 58px;
+      height: 58px;
+      background-color: var(--whatsapp);
+      color: #FFFFFF;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.38);
+      z-index: 990;
+      transition: var(--transition);
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.08);
+      background-color: var(--whatsapp-hover);
+    }
+
+    .whatsapp-float svg {
+      width: 30px;
+      height: 30px;
+      fill: currentColor;
+    }
+
+    /* Notificación flotante al agregar producto */
+    .toast {
+      position: fixed;
+      bottom: 95px;
+      right: 24px;
+      background-color: var(--text-primary);
+      color: #FAF7F2;
+      padding: 0.85rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: var(--transition);
+      z-index: 995;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. NAVBAR FIJO
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container">
+      <!-- [EDITABLE] Nombre de la marca -->
+      <a href="#inicio" class="logo">Tierra <span>&</span> Espuma</a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#catalogo">Jabones</a>
+        <a href="#proceso">Ingredientes</a>
+        <a href="#guia">¿Cuál elegir?</a>
+        <a href="#resenas">Reseñas</a>
+        <a href="#envios">Envíos</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#pedido" class="btn btn-primary btn-sm">Hacer pedido</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú desplegable móvil -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+    <a href="#catalogo" class="mobile-link">Catálogo de Jabones</a>
+    <a href="#proceso" class="mobile-link">Ingredientes Naturales</a>
+    <a href="#guia" class="mobile-link">Guía por Tipo de Piel</a>
+    <a href="#resenas" class="mobile-link">Reseñas</a>
+    <a href="#envios" class="mobile-link">Envíos y Punto de Entrega</a>
+    <a href="#pedido" class="btn btn-primary mobile-link">Armar mi pedido</a>
+  </nav>
+
+  <!-- ========================================================================
+       2. HERO PRINCIPAL
+       ======================================================================== -->
+  <section id="inicio" class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <!-- [EDITABLE] Eslogan o ubicación -->
+        <span class="hero-badge">🌿 100% Hechos a Mano en México · Cero Plástico</span>
+        <h1>Cuidado real para tu piel, hecho a mano con <span>ingredientes puros.</span></h1>
+        <p>Jabones artesanales saponificados en frío y shampoo sólido para cuerpo, rostro y cabello. Formulados con aceites vegetales, arcillas minerales y extractos botánicos sin sulfatos ni aromas sintéticos.</p>
+        
+        <div class="hero-buttons">
+          <a href="#catalogo" class="btn btn-primary">
+            Explorar jabones
+          </a>
+          <a href="#pedido" class="btn btn-whatsapp">
+            Pedir por WhatsApp
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>100% Natural</strong>
+            <span>Sin parabenos ni sulfatos</span>
+          </div>
+          <div class="stat-item">
+            <strong>+2,500</strong>
+            <span>Barras entregadas en México</span>
+          </div>
+          <div class="stat-item">
+            <strong>Biodegradable</strong>
+            <span>Empaques libres de plástico</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. CATÁLOGO DE JABONES (CUERPO, ROSTRO, CABELLO Y KITS)
+       [EDITABLE] Cambia nombres, precios en MXN, pesos y descripciones aquí
+       ======================================================================== -->
+  <section id="catalogo" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Nuestro Catálogo</span>
+        <h2 class="section-title">Jabones Artesanales & Sólidos</h2>
+        <p class="section-subtitle">Cada barra se cura durante 4 semanas para conservar la glicerina natural que hidrata y protege tu piel.</p>
+      </div>
+
+      <!-- Botones de filtro -->
+      <div class="filter-tabs" role="tablist">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="cuerpo">Cuerpo</button>
+        <button class="filter-btn" data-filter="rostro">Rostro</button>
+        <button class="filter-btn" data-filter="cabello">Cabello</button>
+        <button class="filter-btn" data-filter="kits">Kits Regalo</button>
+      </div>
+
+      <!-- Grid de productos -->
+      <div class="products-grid" id="productsGrid">
+        
+        <!-- Producto 1: Cuerpo -->
+        <article class="product-card" data-category="cuerpo">
+          <div class="product-img-wrap">
+            <span class="product-badge">Cuerpo · Hidratante</span>
+            <img src="https://images.unsplash.com/photo-1607006344380-b6775a0824a7?auto=format&fit=crop&w=800&q=80" alt="Jabón artesanal de Avena, Miel y Karité" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <div>
+              <div class="product-top">
+                <h3 class="product-title">Avena, Miel & Karité</h3>
+                <span class="product-price">$110 MXN</span>
+              </div>
+              <p class="product-desc">Exfoliación súper suave que calma la resequedad y deja la piel del cuerpo tersa desde el primer baño. Ideal para piel sensible.</p>
+            </div>
+            <div class="product-footer">
+              <span class="product-weight">Barra 110 g</span>
+              <button class="btn btn-outline btn-sm add-product-btn" data-product="Jabón Corporal Avena, Miel & Karité ($110 MXN)">+ Agregar al pedido</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Producto 2: Cuerpo -->
+        <article class="product-card" data-category="cuerpo">
+          <div class="product-img-wrap">
+            <span class="product-badge">Cuerpo · Energizante</span>
+            <img src="https://images.unsplash.com/photo-1584305574647-0cc949a2bb9f?auto=format&fit=crop&w=800&q=80" alt="Jabón artesanal de Café de Veracruz y Cacao" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <div>
+              <div class="product-top">
+                <h3 class="product-title">Café Veracruz & Cacao</h3>
+                <span class="product-price">$115 MXN</span>
+              </div>
+              <p class="product-desc">Activa la circulación, ayuda a mejorar la textura de la piel y elimina células muertas con grano fino de café tostado.</p>
+            </div>
+            <div class="product-footer">
+              <span class="product-weight">Barra 110 g</span>
+              <button class="btn btn-outline btn-sm add-product-btn" data-product="Jabón Corporal Café Veracruz & Cacao ($115 MXN)">+ Agregar al pedido</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Producto 3: Rostro -->
+        <article class="product-card" data-category="rostro">
+          <div class="product-img-wrap">
+            <span class="product-badge">Rostro · Piel Mixta/Grasa</span>
+            <img src="https://images.unsplash.com/photo-1615397349754-cfa2066a298e?auto=format&fit=crop&w=800&q=80" alt="Jabón facial de Carbón Activado y Árbol de Té" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <div>
+              <div class="product-top">
+                <h3 class="product-title">Carbón Activado & Tea Tree</h3>
+                <span class="product-price">$135 MXN</span>
+              </div>
+              <p class="product-desc">Limpieza profunda de poros que equilibra el exceso de grasa y ayuda a prevenir brotes sin resecar ni tirar la piel del rostro.</p>
+            </div>
+            <div class="product-footer">
+              <span class="product-weight">Barra facial 90 g</span>
+              <button class="btn btn-outline btn-sm add-product-btn" data-product="Jabón Facial Carbón Activado & Tea Tree ($135 MXN)">+ Agregar al pedido</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Producto 4: Rostro -->
+        <article class="product-card" data-category="rostro">
+          <div class="product-img-wrap">
+            <span class="product-badge">Rostro · Iluminador</span>
+            <img src="https://images.unsplash.com/photo-1590439471364-192aa70c0b53?auto=format&fit=crop&w=800&q=80" alt="Jabón facial de Arcilla Rosa y Caléndula" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <div>
+              <div class="product-top">
+                <h3 class="product-title">Arcilla Rosa & Caléndula</h3>
+                <span class="product-price">$135 MXN</span>
+              </div>
+              <p class="product-desc">Desinflama, suaviza rojeces y devuelve luminosidad natural a pieles secas, maduras o delicadas.</p>
+            </div>
+            <div class="product-footer">
+              <span class="product-weight">Barra facial 90 g</span>
+              <button class="btn btn-outline btn-sm add-product-btn" data-product="Jabón Facial Arcilla Rosa & Caléndula ($135 MXN)">+ Agregar al pedido</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Producto 5: Cabello -->
+        <article class="product-card" data-category="cabello">
+          <div class="product-img-wrap">
+            <span class="product-badge">Cabello · Fortalecedor</span>
+            <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=800&q=80" alt="Shampoo sólido de Romero, Ortiga y Bergamota" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <div>
+              <div class="product-top">
+                <h3 class="product-title">Shampoo Sólido Romero & Ortiga</h3>
+                <span class="product-price">$165 MXN</span>
+              </div>
+              <p class="product-desc">Estimula el crecimiento, fortalece la raíz y controla la caída. Rinde hasta 60 lavadas (equivale a 2 botellas líquidas).</p>
+            </div>
+            <div class="product-footer">
+              <span class="product-weight">Pastilla 85 g</span>
+              <button class="btn btn-outline btn-sm add-product-btn" data-product="Shampoo Sólido Romero & Ortiga ($165 MXN)">+ Agregar al pedido</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Producto 6: Kits -->
+        <article class="product-card" data-category="kits">
+          <div class="product-img-wrap">
+            <span class="product-badge">Kit Completo · Ahorra 15%</span>
+            <img src="https://images.unsplash.com/photo-1547793548-7a0e7dfdb24f?auto=format&fit=crop&w=800&q=80" alt="Kit Ritual Completo Cuerpo, Rostro y Cabello" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <div>
+              <div class="product-top">
+                <h3 class="product-title">Ritual Completo (3 Barras)</h3>
+                <span class="product-price">$340 MXN</span>
+              </div>
+              <p class="product-desc">Incluye 1 jabón corporal, 1 jabón facial, 1 shampoo sólido a elegir y una jabonera artesanal de madera de pino.</p>
+            </div>
+            <div class="product-footer">
+              <span class="product-weight">Set 3 piezas + Jabonera</span>
+              <button class="btn btn-primary btn-sm add-product-btn" data-product="Kit Ritual Completo 3 Barras + Jabonera ($340 MXN)">+ Agregar al pedido</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. INGREDIENTES Y PROCESO ARTESANAL
+       ======================================================================== -->
+  <section id="proceso" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Hecho Con Conciencia</span>
+        <h2 class="section-title">¿Por qué Cambiar a Jabón Artesanal?</h2>
+        <p class="section-subtitle">Lo que pones en tu piel se absorbe. Formulamos lotes pequeños con trazabilidad total.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-card">
+          <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80" alt="Aceites esenciales y botánicos" loading="lazy" />
+          <div class="process-overlay">
+            <span class="process-tag">01 · Botánica Pura</span>
+            <h3 class="process-title">Aceites Vegetales Prensados</h3>
+          </div>
+        </div>
+
+        <div class="process-card">
+          <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=800&q=80" alt="Corte artesanal de barras de jabón" loading="lazy" />
+          <div class="process-overlay">
+            <span class="process-tag">02 · Saponificación en Frío</span>
+            <h3 class="process-title">Cortados y Sellados a Mano</h3>
+          </div>
+        </div>
+
+        <div class="process-card">
+          <img src="https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=800&q=80" alt="Curado natural de jabones" loading="lazy" />
+          <div class="process-overlay">
+            <span class="process-tag">03 · 30 Días de Curado</span>
+            <h3 class="process-title">Glicerina Natural Intacta</h3>
+          </div>
+        </div>
+
+        <div class="process-card">
+          <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=800&q=80" alt="Empaque ecológico libre de plástico" loading="lazy" />
+          <div class="process-overlay">
+            <span class="process-tag">04 · Cero Desperdicio</span>
+            <h3 class="process-title">Empaque Biodegradable</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. GUÍA RÁPIDA: ¿CUÁL ES IDEAL PARA TI?
+       ======================================================================== -->
+  <section id="guia" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Asesoría Personalizada</span>
+        <h2 class="section-title">Encuentra tu Fórmula Ideal</h2>
+        <p class="section-subtitle">Si no sabes por cuál empezar, aquí tienes nuestras recomendaciones según tu necesidad.</p>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-card">
+          <span class="guide-icon">Para el Cuerpo</span>
+          <h3>Piel Seca o Sensible</h3>
+          <p>Elige <strong>Avena, Miel & Karité</strong>. No contiene fragancias irritantes y deja una capa protectora humectante después de la ducha.</p>
+          <button class="btn btn-outline btn-sm add-product-btn" data-product="Jabón Corporal Avena, Miel & Karité ($110 MXN)">Elegir para mi cuerpo</button>
+        </div>
+
+        <div class="guide-card">
+          <span class="guide-icon">Para el Rostro</span>
+          <h3>Brillo Facial o Poros Abiertos</h3>
+          <p>Elige <strong>Carbón Activado & Tea Tree</strong>. Úsalo mañana y noche para limpiar impurezas sin alterar el pH natural de tu cara.</p>
+          <button class="btn btn-outline btn-sm add-product-btn" data-product="Jabón Facial Carbón Activado & Tea Tree ($135 MXN)">Elegir para mi rostro</button>
+        </div>
+
+        <div class="guide-card">
+          <span class="guide-icon">Para el Cabello</span>
+          <h3>Cabello Débil o Cuero Cabelludo Graso</h3>
+          <p>Elige <strong>Shampoo Sólido Romero & Ortiga</strong>. Limpia a profundidad, da brillo natural y evita botellas de plástico en tu regadera.</p>
+          <button class="btn btn-outline btn-sm add-product-btn" data-product="Shampoo Sólido Romero & Ortiga ($165 MXN)">Elegir para mi cabello</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. RESEÑAS DE CLIENTES
+       ======================================================================== -->
+  <section id="resenas" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Experiencias Reales</span>
+        <h2 class="section-title">Lo que Dicen Quienes Ya los Usan</h2>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"El jabón facial de Carbón Activado me ayudó muchísimo con la zona T sin dejarme la cara acartonada. Además huele súper fresco y natural."</p>
+          <div class="review-author">
+            <strong>Mariana López</strong>
+            <span>CDMX</span>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Tenía dudas con el shampoo sólido pero hace muchísima espuma y me duró más de dos meses. El aroma a romero en la mañana es delicioso."</p>
+          <div class="review-author">
+            <strong>Sofía Hernández</strong>
+            <span>Estado de México</span>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Compré el Kit Ritual Completo para regalar y quedé encantado con la presentación. Todo viene sin plástico y se nota que es 100% artesanal."</p>
+          <div class="review-author">
+            <strong>Carlos Domínguez</strong>
+            <span>Querétaro</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. FORMULARIO DE PEDIDO CONECTADO A WHATSAPP
+       ======================================================================== -->
+  <section id="pedido" class="section">
+    <div class="container">
+      <div class="order-wrapper">
+        <div class="order-pitch">
+          <span class="section-tag">Pedido Directo</span>
+          <h2>Arma tu pedido y recíbelo en casa</h2>
+          <p>Selecciona los jabones que quieres (o agrégalos directo desde el catálogo). Al enviar, se abrirá tu WhatsApp con el resumen listo para confirmar pago y envío.</p>
+          <ul class="order-perks">
+            <li>Envíos a todo México (Gratis en compras mayores a $599 MXN)</li>
+            <li>Entregas personales en puntos acordados en CDMX y Área Metropolitana</li>
+            <li>¿Buscas recuerdos para boda o evento? Pregunta por precios de mayoreo</li>
+          </ul>
+        </div>
+
+        <form class="order-form" id="orderForm">
+          <div class="form-group">
+            <label for="clientName">Tu Nombre</label>
+            <input type="text" id="clientName" class="form-control" placeholder="Ej. Andrea Morales" required />
+          </div>
+
+          <div class="form-group">
+            <label for="deliveryType">Modalidad de entrega</label>
+            <select id="deliveryType" class="form-control" required>
+              <option value="Envío a domicilio (Paquetería)">Envío a domicilio (Paquetería)</option>
+              <option value="Entrega personal en punto medio">Entrega personal en punto medio</option>
+              <option value="Recoger en taller / showroom">Recoger en taller / showroom</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="selectedProducts">Jabones seleccionados (puedes editar cantidades aquí)</label>
+            <textarea id="selectedProducts" class="form-control" placeholder="Ej. 1x Jabón Facial Carbón Activado, 1x Shampoo Sólido Romero..." required>1x Kit Ritual Completo 3 Barras + Jabonera ($340 MXN)</textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="skinNotes">¿Tienes algún tipo de piel o duda? (Opcional)</label>
+            <input type="text" id="skinNotes" class="form-control" placeholder="Ej. Piel sensible, busco recomendación para regalo..." />
+          </div>
+
+          <div class="form-group full-width">
+            <button type="submit" class="btn btn-whatsapp" style="width: 100%; padding: 1rem;">
+              Enviar pedido por WhatsApp
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       8. ENVÍOS, PUNTO DE ENTREGA Y FOOTER
+       [EDITABLE] Cambia dirección, horarios y enlace de Google Maps
+       ======================================================================== -->
+  <section id="envios" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Cobertura y Taller</span>
+        <h2 class="section-title">Envíos y Punto de Recolección</h2>
+      </div>
+
+      <div class="location-grid">
+        <div class="info-box">
+          <h3>Horarios de Atención y Envíos</h3>
+          <ul class="hours-list">
+            <li><span>Atención por WhatsApp</span> <strong>Lun a Sáb · 9:00 AM – 7:00 PM</strong></li>
+            <li><span>Despacho de paquetería</span> <strong>Lunes, Miércoles y Viernes</strong></li>
+            <li><span>Recolección en taller</span> <strong>Con cita previa</strong></li>
+          </ul>
+          <p style="margin-top: 1.25rem; font-size: 0.88rem; color: var(--text-secondary);">
+            * Todos nuestros paquetes viajan protegidos con papel kraft reciclado y viruta biodegradable.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <h3>Taller Artesanal</h3>
+          <!-- [EDITABLE] Dirección real del taller o tienda -->
+          <p class="address-detail">Calle Colima #210, Col. Roma Norte, Cuauhtémoc, 06700 Ciudad de México, CDMX.</p>
+          
+          <div class="map-placeholder">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.888244552543!2d-99.16318868509356!3d19.41723398689304!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1ff391622011f%3A0x6a0c5c7f7c9b8b0!2sAv.%20%C3%81lvaro%20Obreg%C3%B3n%2C%20Roma%20Nte.%2C%20Cuauht%C3%A9moc%2C%2006700%20Ciudad%20de%20M%C3%A9xico%2C%20CDMX!5e0!3m2!1ses-419!2smx" 
+              title="Ubicación del taller Tierra y Espuma"
+              loading="lazy">
+            </iframe>
+          </div>
+
+          <a href="https://maps.google.com/?q=Calle+Colima+210+Roma+Norte+CDMX" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="width: 100%;">
+            Ver ubicación en Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <!-- [EDITABLE] Nombre de la marca -->
+      <p>© 2026 <strong>Tierra & Espuma — Jabonería Artesanal</strong>. Hecho a mano en México.</p>
+      <p style="margin-top: 0.4rem; font-size: 0.8rem; opacity: 0.75;">Catálogo interactivo con pedidos directos a WhatsApp.</p>
+    </div>
+  </footer>
+
+  <!-- Notificación al agregar un jabón -->
+  <div class="toast" id="toastNotification">✓ Agregado a tu lista de pedido</div>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me/5215500000000" 
+     id="floatingWhatsapp"
+     class="whatsapp-float" 
+     target="_blank" 
+     rel="noopener noreferrer" 
+     aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.1 29.02l6.798-1.782a12.74 12.74 0 0 0 6.106 1.556h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.434h-.004a10.61 10.61 0 0 1-5.41-1.482l-.388-.23-4.034 1.058 1.076-3.932-.252-.402a10.594 10.594 0 0 1-1.626-5.652c0-5.864 4.772-10.636 10.64-10.636 2.842 0 5.512 1.108 7.52 3.118a10.568 10.568 0 0 1 3.114 7.522c0 5.866-4.772 10.636-10.636 10.636zm5.834-7.966c-.32-.16-1.892-.934-2.186-1.04-.294-.108-.506-.16-.72.16-.214.32-.826 1.04-1.014 1.254-.186.214-.374.24-.694.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.494.14-.652.144-.144.32-.374.48-.56.16-.188.214-.32.32-.534.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.12 1.094-1.12 2.668s1.146 3.094 1.306 3.308c.16.214 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.128.614-.092 1.892-.774 2.158-1.52.266-.748.266-1.388.186-1.52-.08-.134-.294-.214-.614-.374z"/>
+    </svg>
+  </a>
+
+  <!-- ========================================================================
+       JAVASCRIPT VANILLA: FILTROS, CARRITO RÁPIDO Y WHATSAPP
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      // [EDITABLE] CONFIGURACIÓN DE LA MARCA PARA WHATSAPP
+      // Cambia el número (521 + 10 dígitos en México) y el nombre de la marca
+      const BRAND_CONFIG = {
+        whatsappNumber: '5215500000000',
+        brandName: 'Tierra & Espuma'
+      };
+
+      // Configurar botón flotante de WhatsApp
+      const floatingBtn = document.getElementById('floatingWhatsapp');
+      const defaultMsg = encodeURIComponent(`Hola ${BRAND_CONFIG.brandName}, me gustaría pedir información sobre sus jabones artesanales.`);
+      floatingBtn.href = `https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${defaultMsg}`;
+
+      // 1. MENÚ HAMBURGUESA MÓVIL
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('active');
+      });
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('active');
+        });
+      });
+
+      // 2. FILTRO DE CATEGORÍAS (CUERPO, ROSTRO, CABELLO, KITS)
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const productCards = document.querySelectorAll('.product-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const filterValue = btn.getAttribute('data-filter');
+
+          productCards.forEach(card => {
+            const category = card.getAttribute('data-category');
+            if (filterValue === 'all' || category === filterValue) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 3. AGREGAR JABONES A LA LISTA DE PEDIDO AUTOMÁTICAMENTE
+      const addBtns = document.querySelectorAll('.add-product-btn');
+      const selectedProductsField = document.getElementById('selectedProducts');
+      const toast = document.getElementById('toastNotification');
+      let isFirstCustomClick = true;
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2600);
+      }
+
+      addBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const product = btn.getAttribute('data-product');
+          
+          // Si el usuario empieza a elegir productos, limpiamos el ejemplo por defecto la primera vez
+          if (isFirstCustomClick) {
+            selectedProductsField.value = `• 1x ${product}`;
+            isFirstCustomClick = false;
+          } else {
+            selectedProductsField.value += `\n• 1x ${product}`;
+          }
+
+          showToast(`✓ Agregado: ${product}`);
+        });
+      });
+
+      // 4. ENVIAR PEDIDO COMPLETO POR WHATSAPP
+      const orderForm = document.getElementById('orderForm');
+
+      orderForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const clientName = document.getElementById('clientName').value.trim();
+        const deliveryType = document.getElementById('deliveryType').value;
+        const productsList = selectedProductsField.value.trim();
+        const skinNotes = document.getElementById('skinNotes').value.trim();
+
+        let message = `¡Hola *${BRAND_CONFIG.brandName}*! Me gustaría hacer el siguiente pedido de jabones artesanales:\n\n` +
+                      `👤 *Nombre:* ${clientName}\n` +
+                      `📦 *Entrega:* ${deliveryType}\n\n` +
+                      `🧼 *Productos:*\n${productsList}\n`;
+
+        if (skinNotes) {
+          message += `\n📝 *Notas / Tipo de piel:* ${skinNotes}\n`;
+        }
+
+        message += `\n¿Me confirman disponibilidad y total con envío?`;
+
+        const whatsappUrl = `https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      });
+
+    });
+  </script>
+</body>
+</html>
